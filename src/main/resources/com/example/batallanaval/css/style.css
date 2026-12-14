@@ -1,0 +1,44 @@
+/*
+ * Batalla Naval global stylesheet.
+ * Navigator attaches it to every Scene (see Navigator.show).
+ * Only classes referenced by a view are kept here.
+ */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #f1f5f9;
+}
+
+/* ---------- Texts ---------- */
+
+.title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.subtitle {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #162544;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+    -fx-font-size: 16px;
+    -fx-padding: 6 18 6 18;
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #2563eb;
+}
+
+.button:disabled {
+    -fx-background-color: #94a3b8;
+    -fx-cursor: default;
+}

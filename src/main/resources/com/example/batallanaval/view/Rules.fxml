@@ -5,19 +5,23 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-      prefHeight="520.0" prefWidth="580.0" spacing="20.0" xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.batallanaval.controller.RuleController">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="580.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.batallanaval.controller.RuleController">
    <padding>
-      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
    </padding>
-   <Label text="REGLAS DEL JUEGO"/>
+   <Label text="REGLAS DEL JUEGO" />
    <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0">
       <padding>
-         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
       </padding>
-      <Label text="• TODO"/>
+      <Label text="Tu objetivo es destruir a la flota enemiga. Unde sus diez barcas para ganar" />
+      <Label text="Posiciona tu flota y luego haz click en las casillas para encontrar la flota enemiga" />
+      <Label prefHeight="19.0" prefWidth="226.0" text="Los barcos son:" />
+      <Label text="Un Portaavion de 4 casillas" />
+      <Label text="Dos subarinos de 2 casillas" />
+      <Label text="Tres destructores de 2 casillas" />
+      <Label text="Cuatro fragatas de 1 casilla" />
+      <Label text="Si le diste a algun barco se marcara con una X. ¡Buena suerte! " />
    </VBox>
-   <Button mnemonicParsing="false" onAction="#onCloseRules" text="Volver"/>
+   <Button mnemonicParsing="false" onAction="#onCloseRules" text="Volver" />
 </VBox>

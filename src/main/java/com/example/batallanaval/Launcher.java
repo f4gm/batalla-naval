@@ -1,4 +1,4 @@
-package com.example.cincuentazo;
+package com.example.batallanaval;
 
 import javafx.application.Application;
 

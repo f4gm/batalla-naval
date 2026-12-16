@@ -12,6 +12,11 @@ import javafx.event.ActionEvent;
  */
 public class RuleController {
 
+    @FXML
+    public void initialize(){
+
+    }
+
     /**
      * Closes the rules window.
      *

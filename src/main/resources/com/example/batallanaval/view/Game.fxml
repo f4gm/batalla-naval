@@ -1,14 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
 
-</AnchorPane>
+<StackPane fx:id="rootStack" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1160.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <BorderPane prefHeight="200.0" prefWidth="200.0">
+         <top>
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="16.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Label fx:id="playerLabel" text="Jugador" />
+                  <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="statusLabel" text="Fase de preparación..." />
+                  <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="sunkLabel" text="Barcos enemigos undidos: 0/10" />
+                  <Button mnemonicParsing="false" onAction="#onBackToMenu" text="Menu Principal" />
+               </children>
+               <padding>
+                  <Insets bottom="14.0" left="24.0" right="24.0" top="14.0" />
+               </padding>
+            </HBox>
+         </top>
+         <center>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="28.0" BorderPane.alignment="CENTER">
+               <children>
+                  <VBox prefHeight="200.0" prefWidth="230.0" spacing="10.0">
+                     <children>
+                        <Label text="FLOTA DISPONIBLE" />
+                        <Pane fx:id="fleetDockPane" prefHeight="390.0" prefWidth="200.0" />
+                        <Button fx:id="rotateButton" mnemonicParsing="false" onAction="#onRotateShip" text="Rotar Barco" />
+                        <Button fx:id="peekEnemy" mnemonicParsing="false" onAction="#onToggleEnemy" text="Ver Tablero Enemigo" />
+                        <Button fx:id="startGameButton" disable="true" mnemonicParsing="false" onAction="#onStartGame" text="Iniciar Partida" />
+                     </children>
+                     <padding>
+                        <Insets top="14.0" />
+                     </padding>
+                  </VBox>
+                  <VBox fx:id="playerBoard" alignment="CENTER" prefHeight="360.0" prefWidth="360.0" spacing="8.0">
+                     <children>
+                        <Label text="Tu territorio" />
+                        <VBox prefHeight="200.0" prefWidth="100.0" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="enemyBoard" alignment="CENTER_LEFT" prefHeight="360.0" prefWidth="360.0" spacing="8.0">
+                     <children>
+                        <Label text="Territorio Enemigo" />
+                        <VBox prefHeight="200.0" prefWidth="100.0" />
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets top="20.0" />
+               </padding>
+            </HBox>
+         </center>
+      </BorderPane>
+      <Pane fx:id="dragOverlay" pickOnBounds="false" prefHeight="200.0" prefWidth="200.0" />
+   </children>
+</StackPane>

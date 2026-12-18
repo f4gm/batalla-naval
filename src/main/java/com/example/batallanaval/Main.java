@@ -2,7 +2,7 @@ package com.example.batallanaval;
 
 import java.io.IOException;
 
-import com.example.batallanaval.service.navigation.Navigator;
+import com.example.batallanaval.ui.navigation.Navigator;
 import javafx.application.Application;
 import javafx.stage.Stage;
 

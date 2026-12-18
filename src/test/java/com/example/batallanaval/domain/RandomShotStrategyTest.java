@@ -1,5 +1,9 @@
 package com.example.batallanaval.domain;
 
+import com.example.batallanaval.domain.board.Board;
+import com.example.batallanaval.domain.board.Coordinate;
+import com.example.batallanaval.domain.shot.RandomShotStrategy;
+import com.example.batallanaval.domain.shot.ShotStrategy;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;

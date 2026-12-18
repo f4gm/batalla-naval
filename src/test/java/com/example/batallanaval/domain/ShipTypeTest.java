@@ -1,5 +1,6 @@
 package com.example.batallanaval.domain;
 
+import com.example.batallanaval.domain.ship.ShipType;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

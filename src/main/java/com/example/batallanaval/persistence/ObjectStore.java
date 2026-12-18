@@ -29,4 +29,21 @@ public interface ObjectStore {
      * @throws PersistenceException if an error occurs while retrieving or deserializing the object, or if it cannot be cast to the specified type
      */
     <T extends Serializable> T load(String path, Class<T> type) throws PersistenceException;
+
+    /**
+     * Checks whether a serialized object exists at the specified location.
+     *
+     * @param path location of the object to check
+     * @return {@code true} if the object exists; {@code false} otherwise
+     */
+    boolean exists(String path);
+
+    /**
+     * Deletes the serialized object stored at the specified location.
+     *
+     * @param path location of the object to delete
+     * @return {@code true} if the file existed and was deleted; {@code false} if it did not exist
+     * @throws PersistenceException if an I/O error occurs while deleting the object
+     */
+    boolean delete(String path) throws PersistenceException;
 }

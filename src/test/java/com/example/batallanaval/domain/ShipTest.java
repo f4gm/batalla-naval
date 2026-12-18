@@ -1,5 +1,9 @@
 package com.example.batallanaval.domain;
 
+import com.example.batallanaval.domain.board.Coordinate;
+import com.example.batallanaval.domain.ship.Orientation;
+import com.example.batallanaval.domain.ship.Ship;
+import com.example.batallanaval.domain.ship.ShipType;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

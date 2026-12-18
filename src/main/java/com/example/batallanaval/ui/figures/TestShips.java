@@ -1,4 +1,4 @@
-package com.example.batallanaval.figures;
+package com.example.batallanaval.ui.figures;
 
 import javafx.application.Application;
 import javafx.scene.Group;

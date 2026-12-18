@@ -1,4 +1,4 @@
-package com.example.batallanaval.service.navigation;
+package com.example.batallanaval.ui.navigation;
 
 /**
  * Implemented by controllers that need to change scenes. After loading

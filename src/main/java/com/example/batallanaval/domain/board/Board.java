@@ -1,5 +1,9 @@
-package com.example.batallanaval.domain;
+package com.example.batallanaval.domain.board;
 
+import com.example.batallanaval.domain.ship.Orientation;
+import com.example.batallanaval.domain.ship.Ship;
+import com.example.batallanaval.domain.ship.ShipType;
+import com.example.batallanaval.domain.shot.ShotResult;
 import com.example.batallanaval.domain.exception.InvalidPlacementException;
 import com.example.batallanaval.domain.exception.InvalidShotException;
 
@@ -14,28 +18,29 @@ import java.util.Random;
 import java.util.Set;
 
 /**
- * Tablero de 10 x 10 con la flota de un jugador y los disparos recibidos.
+ * 10x10 board containing one player's fleet and the shots received.
  */
 public class Board implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    /** Flota completa: 1 portaaviones, 2 submarinos, 3 destructores y 4 fragatas. */
+    /** Complete fleet: 1 carrier, 2 submarines, 3 destroyers and 4 frigates. */
     private static final List<ShipType> FLEET = List.of(
             ShipType.CARRIER,
             ShipType.SUBMARINE, ShipType.SUBMARINE,
             ShipType.DESTROYER, ShipType.DESTROYER, ShipType.DESTROYER,
-            ShipType.FRIGATE, ShipType.FRIGATE, ShipType.FRIGATE, ShipType.FRIGATE);
+            ShipType.FRIGATE, ShipType.FRIGATE, ShipType.FRIGATE, ShipType.FRIGATE
+    );
 
     private final List<Ship> ships = new ArrayList<>();
     private final Map<Coordinate, Ship> occupiedCells = new HashMap<>();
     private final Set<Coordinate> shots = new HashSet<>();
 
     /**
-     * Coloca un barco ya creado en el tablero.
+     * Places an already created ship on the board.
      *
-     * @param ship barco a colocar
-     * @throws InvalidPlacementException si alguna de sus casillas ya está ocupada
+     * @param ship ship to place
+     * @throws InvalidPlacementException if any ship cell is already occupied
      */
     public void placeShip(Ship ship) throws InvalidPlacementException {
         if (!areFree(ship.getCells())) {
@@ -48,12 +53,12 @@ public class Board implements Serializable {
     }
 
     /**
-     * Crea y coloca un barco a partir de su tipo, casilla inicial y orientación.
+     * Creates and places a ship from its type, start cell, and orientation.
      *
-     * @param type        tipo de barco
-     * @param start       primera casilla del barco
-     * @param orientation dirección del barco
-     * @throws InvalidPlacementException si el barco se sale del tablero o se superpone con otro
+     * @param type        ship type
+     * @param start       first cell of the ship
+     * @param orientation ship direction
+     * @throws InvalidPlacementException if the ship goes out of bounds or overlaps another ship
      */
     public void placeShip(ShipType type, Coordinate start, Orientation orientation) throws InvalidPlacementException {
         Ship ship;
@@ -66,12 +71,13 @@ public class Board implements Serializable {
     }
 
     /**
-     * Dispara en una casilla del tablero.
+     * Receives a shot on a board cell.
      *
-     * @param target casilla objetivo
-     * @return {@link ShotResult#WATER} si no hay barco, {@link ShotResult#HIT} si lo hay pero no se hundió,
-     *         {@link ShotResult#SUNK} si el disparo hundió el barco
-     * @throws InvalidShotException si ya se había disparado en esa casilla
+     * @param target target cell
+     * @return {@link ShotResult#WATER} if there is no ship,
+     *         {@link ShotResult#HIT} if a ship was hit but not sunk,
+     *         {@link ShotResult#SUNK} if the shot sank the ship
+     * @throws InvalidShotException if the cell was already shot
      */
     public ShotResult receiveShot(Coordinate target) {
         if (shots.contains(target)) {
@@ -88,39 +94,43 @@ public class Board implements Serializable {
     }
 
     /**
-     * @param coordinate casilla a consultar
-     * @return {@code true} si ya se disparó en esa casilla
+     * Checks whether a cell has already been shot.
+     *
+     * @param coordinate cell to check
+     * @return {@code true} if the cell has already been shot
      */
     public boolean hasShot(Coordinate coordinate) {
         return shots.contains(coordinate);
     }
 
     /**
-     * @param coordinate casilla a consultar
-     * @return el barco que ocupa la casilla, si existe
+     * Returns the ship occupying a cell, if any.
+     *
+     * @param coordinate cell to check
+     * @return an {@link Optional} containing the ship, or empty if no ship occupies the cell
      */
     public Optional<Ship> getShipAt(Coordinate coordinate) {
         return Optional.ofNullable(occupiedCells.get(coordinate));
     }
 
-    /**
-     * @return copia inmutable de los barcos colocados
-     */
+    /** @return an immutable copy of the ships placed on the board */
     public List<Ship> getShips() {
         return List.copyOf(ships);
     }
 
     /**
-     * @return {@code true} si hay barcos y todos están hundidos (el jugador que los tenía perdió)
+     * Checks whether the whole fleet has been sunk.
+     *
+     * @return {@code true} if there are ships and all of them are sunk
      */
     public boolean allShipsSunk() {
         return !ships.isEmpty() && ships.stream().allMatch(Ship::isSunk);
     }
 
     /**
-     * Coloca toda la flota en posiciones aleatorias válidas. Pensado para un tablero vacío.
+     * Places the full fleet at random valid positions. Intended for an empty board.
      *
-     * @param random generador de números aleatorios (se recibe para poder repetir resultados en pruebas)
+     * @param random random number generator (injected to allow deterministic tests)
      */
     public void placeRandomly(Random random) {
         for (ShipType type : FLEET) {
@@ -140,6 +150,12 @@ public class Board implements Serializable {
         }
     }
 
+    /**
+     * Checks whether all given cells are free.
+     *
+     * @param cells cells to validate
+     * @return {@code true} if none of the cells are occupied
+     */
     private boolean areFree(List<Coordinate> cells) {
         return cells.stream().noneMatch(occupiedCells::containsKey);
     }

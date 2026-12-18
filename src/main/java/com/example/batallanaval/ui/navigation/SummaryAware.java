@@ -1,4 +1,4 @@
-package com.example.batallanaval.service.navigation;
+package com.example.batallanaval.ui.navigation;
 
 /**
  * Allows the Navigator to pass the end-of-game summary to the controller

@@ -1,10 +1,16 @@
 package com.example.batallanaval.domain;
 
+import com.example.batallanaval.domain.board.Board;
+import com.example.batallanaval.domain.board.Coordinate;
+import com.example.batallanaval.domain.shot.ShotResult;
+import com.example.batallanaval.domain.shot.ShotStrategy;
+import com.example.batallanaval.domain.shot.Shot;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Reglas de una partida entre el jugador y la máquina: turnos, disparos y victoria.
+ * Rules for a match between the human player and the machine: turns, shots, and victory.
  */
 public class Game {
 
@@ -15,10 +21,12 @@ public class Game {
     private GameStatus status = GameStatus.IN_PROGRESS;
 
     /**
-     * @param playerBoard     tablero con la flota del jugador (la máquina dispara aquí)
-     * @param machineBoard    tablero con la flota de la máquina (el jugador dispara aquí)
-     * @param machineStrategy estrategia con la que la máquina elige sus disparos
-     * @throws IllegalArgumentException si alguno de los argumentos es nulo
+     * Creates a new match.
+     *
+     * @param playerBoard     board containing the player's fleet (the machine shoots here)
+     * @param machineBoard    board containing the machine's fleet (the player shoots here)
+     * @param machineStrategy strategy used by the machine to choose shots
+     * @throws IllegalArgumentException if any argument is null
      */
     public Game(Board playerBoard, Board machineBoard, ShotStrategy machineStrategy) {
         if (playerBoard == null || machineBoard == null || machineStrategy == null) {
@@ -30,11 +38,33 @@ public class Game {
     }
 
     /**
-     * Dispara el jugador en el tablero de la máquina. Si el disparo es agua, el turno pasa a la máquina.
+     * Restores a match from a previously saved state.
      *
-     * @param target casilla objetivo
-     * @return resultado del disparo
-     * @throws IllegalStateException si la partida terminó o no es el turno del jugador
+     * @param playerBoard     player's board
+     * @param machineBoard    machine's board
+     * @param machineStrategy strategy used by the machine to choose shots
+     * @param turn            turn to restore
+     * @param status          status to restore
+     * @throws IllegalArgumentException if any argument is null
+     */
+    public Game(Board playerBoard, Board machineBoard, ShotStrategy machineStrategy, Turn turn, GameStatus status) {
+        if (playerBoard == null || machineBoard == null || machineStrategy == null || turn == null || status == null) {
+            throw new IllegalArgumentException("Los tableros, la estrategia, el turno y el estado son obligatorios");
+        }
+        this.playerBoard = playerBoard;
+        this.machineBoard = machineBoard;
+        this.machineStrategy = machineStrategy;
+        this.turn = turn;
+        this.status = status;
+    }
+
+    /**
+     * Fires a player shot at the machine board.
+     * <p>If the shot is water, the turn passes to the machine.</p>
+     *
+     * @param target target cell
+     * @return shot result
+     * @throws IllegalStateException if the match is finished or it is not the player's turn
      */
     public ShotResult playerShoot(Coordinate target) {
         ensureInProgress();
@@ -51,22 +81,22 @@ public class Game {
     }
 
     /**
-     * Ejecuta toda la jugada de la máquina: dispara hasta obtener agua o hasta terminar la partida.
+     * Executes the full machine turn: shoots until it gets water or the match ends.
      *
-     * @return resultados de cada disparo de la máquina, en orden
-     * @throws IllegalStateException si la partida terminó o no es el turno de la máquina
+     * @return shots fired by the machine, in order (coordinate + result)
+     * @throws IllegalStateException if the match is finished or it is not the machine's turn
      */
-    public List<ShotResult> playMachineTurn() {
+    public List<Shot> playMachineTurn() {
         ensureInProgress();
         if (turn != Turn.MACHINE) {
             throw new IllegalStateException("No es el turno de la máquina");
         }
-        List<ShotResult> results = new ArrayList<>();
+        List<Shot> results = new ArrayList<>();
         ShotResult result;
         do {
             Coordinate target = machineStrategy.nextShot(playerBoard);
             result = playerBoard.receiveShot(target);
-            results.add(result);
+            results.add(new Shot(target, result));
             if (playerBoard.allShipsSunk()) {
                 status = GameStatus.MACHINE_WON;
                 return results;
@@ -76,34 +106,31 @@ public class Game {
         return results;
     }
 
-    /**
-     * @return de quién es el turno actual
-     */
+    /** @return current turn owner */
     public Turn getTurn() {
         return turn;
     }
 
-    /**
-     * @return estado de la partida
-     */
+    /** @return current match status */
     public GameStatus getStatus() {
         return status;
     }
 
-    /**
-     * @return tablero del jugador
-     */
+    /** @return player's board */
     public Board getPlayerBoard() {
         return playerBoard;
     }
 
-    /**
-     * @return tablero de la máquina
-     */
+    /** @return machine's board */
     public Board getMachineBoard() {
         return machineBoard;
     }
 
+    /**
+     * Ensures the match is still in progress.
+     *
+     * @throws IllegalStateException if the match has already finished
+     */
     private void ensureInProgress() {
         if (status != GameStatus.IN_PROGRESS) {
             throw new IllegalStateException("La partida ya terminó");

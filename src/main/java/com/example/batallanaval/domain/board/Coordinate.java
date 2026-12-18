@@ -1,24 +1,26 @@
-package com.example.batallanaval.domain;
+package com.example.batallanaval.domain.board;
 
 import java.io.Serializable;
 
 /**
- * Posición de una casilla en el tablero (fila y columna, desde 0 hasta 9).
+ * Board cell position (row and column, from 0 to 9).
  *
- * @param row fila de la casilla
- * @param col columna de la casilla
+ * @param row board row
+ * @param col board column
  */
 public record Coordinate(int row, int col) implements Serializable {
 
-    /** Tamaño del tablero: 10 filas por 10 columnas. */
+    /** Board size: 10 rows by 10 columns. */
     public static final int BOARD_SIZE = 10;
 
     private static final long serialVersionUID = 1L;
 
     /**
-     * Valida que la casilla esté dentro del tablero.
+     * Validates that the coordinate is inside the board.
      *
-     * @throws IllegalArgumentException si la fila o la columna están fuera de rango
+     * @param row board row
+     * @param col board column
+     * @throws IllegalArgumentException if row or column is out of range
      */
     public Coordinate {
         if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {

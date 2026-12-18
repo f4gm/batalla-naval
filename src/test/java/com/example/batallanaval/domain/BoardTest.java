@@ -1,7 +1,12 @@
 package com.example.batallanaval.domain;
 
+import com.example.batallanaval.domain.board.Board;
+import com.example.batallanaval.domain.board.Coordinate;
 import com.example.batallanaval.domain.exception.InvalidPlacementException;
 import com.example.batallanaval.domain.exception.InvalidShotException;
+import com.example.batallanaval.domain.ship.Orientation;
+import com.example.batallanaval.domain.ship.ShipType;
+import com.example.batallanaval.domain.shot.ShotResult;
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;

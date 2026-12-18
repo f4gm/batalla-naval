@@ -1,15 +1,17 @@
 package com.example.batallanaval.domain.exception;
 
 /**
- * Se lanza cuando se dispara en una casilla donde ya se disparó.
- * Es no marcada: la interfaz debe impedir este caso antes de llamar al tablero.
+ * Thrown when a shot targets a cell that was already shot.
+ * <p>This is an unchecked exception: the UI/game flow should prevent this case before calling the board.</p>
  */
 public class InvalidShotException extends RuntimeException {
 
     private static final long serialVersionUID = 1L;
 
     /**
-     * @param message descripción del problema
+     * Creates the exception with a descriptive message.
+     *
+     * @param message description of the invalid shot
      */
     public InvalidShotException(String message) {
         super(message);

@@ -10,6 +10,13 @@ import javafx.scene.layout.VBox;
 
 import javafx.fxml.FXML;
 
+/**
+ * Controller for the main game view.
+ * <p>
+ * Manages board display, fleet placement controls, and player actions during
+ * setup and gameplay.
+ * </p>
+ */
 public class GameController {
 
     @FXML
@@ -46,7 +53,7 @@ public class GameController {
     private Pane dragOverlay;
 
     /**
-     * Initializes the Game view components.
+     * Initializes the game view components after the FXML is loaded.
      */
     @FXML
     public void initialize(){

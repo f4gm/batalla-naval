@@ -1,6 +1,13 @@
 package com.example.batallanaval.domain;
 
+import com.example.batallanaval.domain.board.Board;
+import com.example.batallanaval.domain.board.Coordinate;
 import com.example.batallanaval.domain.exception.InvalidPlacementException;
+import com.example.batallanaval.domain.ship.Orientation;
+import com.example.batallanaval.domain.ship.ShipType;
+import com.example.batallanaval.domain.shot.RandomShotStrategy;
+import com.example.batallanaval.domain.shot.ShotResult;
+import com.example.batallanaval.domain.shot.Shot;
 import org.junit.jupiter.api.Test;
 
 import java.util.Iterator;
@@ -62,12 +69,16 @@ class GameTest {
         game.playerShoot(new Coordinate(0, 0));
 
         assertEquals(Turn.MACHINE, game.getTurn());
-        List<ShotResult> results = game.playMachineTurn();
+        List<Shot> results = game.playMachineTurn();
 
-        assertEquals(List.of(ShotResult.HIT, ShotResult.WATER), results);
+        assertEquals(List.of(
+                new Shot(new Coordinate(0, 0), ShotResult.HIT),
+                new Shot(new Coordinate(5, 5), ShotResult.WATER)
+        ), results);
         assertEquals(Turn.PLAYER, game.getTurn());
         assertEquals(GameStatus.IN_PROGRESS, game.getStatus());
     }
+
 
     @Test
     void machineSinksAllShips_shouldWin() throws InvalidPlacementException {
@@ -78,7 +89,7 @@ class GameTest {
         Game game = new Game(player, machine, target -> new Coordinate(0, 0));
         game.playerShoot(new Coordinate(0, 0));
 
-        assertEquals(List.of(ShotResult.SUNK), game.playMachineTurn());
+        assertEquals(List.of(new Shot(new Coordinate(0, 0), ShotResult.SUNK)), game.playMachineTurn());
         assertEquals(GameStatus.MACHINE_WON, game.getStatus());
     }
 

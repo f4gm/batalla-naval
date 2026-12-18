@@ -80,6 +80,33 @@ public class FileObjectStore implements ObjectStore {
     }
 
     /**
+     * {@inheritDoc}
+     *
+     * @throws IllegalArgumentException if the path is null or blank
+     */
+    @Override
+    public boolean exists(String path) {
+        validatePath(path);
+        return Files.exists(Paths.get(path));
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws IllegalArgumentException if the path is null or blank
+     * @throws PersistenceException if an I/O error occurs while deleting the file
+     */
+    @Override
+    public boolean delete(String path) throws PersistenceException {
+        validatePath(path);
+        try {
+            return Files.deleteIfExists(Paths.get(path));
+        } catch (IOException e) {
+            throw new PersistenceException("Could not delete file: " + path, e);
+        }
+    }
+
+    /**
      * Validates that the provided file path is not null or blank.
      *
      * @param path the file path to validate

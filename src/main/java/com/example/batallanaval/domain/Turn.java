@@ -1,13 +1,13 @@
 package com.example.batallanaval.domain;
 
 /**
- * Indica de quién es el turno en la partida.
+ * Indicates which participant owns the current turn.
  */
 public enum Turn {
 
-    /** Turno del jugador humano. */
+    /** Human player's turn. */
     PLAYER,
 
-    /** Turno de la máquina. */
+    /** Machine's turn. */
     MACHINE
 }

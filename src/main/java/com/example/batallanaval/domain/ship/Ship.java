@@ -1,4 +1,6 @@
-package com.example.batallanaval.domain;
+package com.example.batallanaval.domain.ship;
+
+import com.example.batallanaval.domain.board.Coordinate;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -7,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Barco de la flota: conoce sus casillas y cuáles de ellas ya fueron tocadas.
+ * Fleet ship: knows the cells it occupies and which of them have been hit.
  */
 public class Ship implements Serializable {
 
@@ -18,11 +20,11 @@ public class Ship implements Serializable {
     private final Set<Coordinate> hits = new HashSet<>();
 
     /**
-     * Crea un barco con las casillas indicadas.
+     * Creates a ship with the given cells.
      *
-     * @param type  tipo de barco
-     * @param cells casillas que ocupa; debe haber tantas como indique el tipo
-     * @throws IllegalArgumentException si el tipo o las casillas son nulos, o si la cantidad no coincide con el tamaño del tipo
+     * @param type  ship type
+     * @param cells cells occupied by the ship; size must match the ship type size
+     * @throws IllegalArgumentException if type/cells are null or the cell count does not match the type size
      */
     public Ship(ShipType type, List<Coordinate> cells) {
         if (type == null || cells == null) {
@@ -37,13 +39,13 @@ public class Ship implements Serializable {
     }
 
     /**
-     * Crea un barco a partir de una casilla inicial y una orientación.
+     * Creates a ship from a starting cell and an orientation.
      *
-     * @param type        tipo de barco
-     * @param start       casilla inicial (la primera del barco)
-     * @param orientation hacia dónde se extiende el barco
-     * @return el barco creado
-     * @throws IllegalArgumentException si alguna casilla queda fuera del tablero
+     * @param type        ship type
+     * @param start       first cell of the ship
+     * @param orientation ship direction
+     * @return a new ship placed according to the given parameters
+     * @throws IllegalArgumentException if the ship would go out of the board
      */
     public static Ship create(ShipType type, Coordinate start, Orientation orientation) {
         List<Coordinate> cells = new ArrayList<>();
@@ -55,33 +57,30 @@ public class Ship implements Serializable {
         return new Ship(type, cells);
     }
 
-    /**
-     * @return tipo de barco
-     */
+    /** @return ship type */
     public ShipType getType() {
         return type;
     }
 
-    /**
-     * @return casillas que ocupa el barco (lista inmutable)
-     */
+    /** @return immutable list of cells occupied by this ship */
     public List<Coordinate> getCells() {
         return cells;
     }
 
     /**
-     * @param coordinate casilla a consultar
-     * @return {@code true} si el barco ocupa esa casilla
+     * Checks whether this ship occupies the given coordinate.
+     *
+     * @param coordinate coordinate to check
+     * @return {@code true} if the coordinate belongs to this ship
      */
     public boolean occupies(Coordinate coordinate) {
         return cells.contains(coordinate);
     }
 
     /**
-     * Registra un impacto en una casilla del barco. Repetir el impacto no tiene efecto.
+     * Registers a hit on the given coordinate if it belongs to this ship.
      *
-     * @param coordinate casilla impactada
-     * @throws IllegalArgumentException si el barco no ocupa esa casilla
+     * @param coordinate coordinate that was hit
      */
     public void registerHit(Coordinate coordinate) {
         if (!occupies(coordinate)) {
@@ -90,9 +89,7 @@ public class Ship implements Serializable {
         hits.add(coordinate);
     }
 
-    /**
-     * @return {@code true} si todas las casillas del barco han sido tocadas
-     */
+    /** @return {@code true} if all ship cells have been hit */
     public boolean isSunk() {
         return hits.size() == cells.size();
     }

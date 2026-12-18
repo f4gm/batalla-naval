@@ -1,23 +1,29 @@
-package com.example.batallanaval.domain;
+package com.example.batallanaval.domain.shot;
+
+import com.example.batallanaval.domain.board.Board;
+import com.example.batallanaval.domain.board.Coordinate;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 /**
- * Elige al azar una casilla en la que aún no se ha disparado.
+ * Random shot strategy: picks a cell that has not been shot yet.
  */
 public class RandomShotStrategy implements ShotStrategy {
 
     private final Random random;
 
     /**
-     * @param random generador de números aleatorios (se recibe para poder repetir resultados en pruebas)
+     * Creates the strategy with a random generator.
+     *
+     * @param random random number generator (injected to allow deterministic tests)
      */
     public RandomShotStrategy(Random random) {
         this.random = random;
     }
 
+    /** {@inheritDoc} */
     @Override
     public Coordinate nextShot(Board target) {
         List<Coordinate> available = new ArrayList<>();

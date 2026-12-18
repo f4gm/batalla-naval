@@ -12,6 +12,9 @@ import javafx.event.ActionEvent;
  */
 public class RuleController {
 
+    /**
+     * Initializes JavaFX controls after the FXML is loaded.
+     */
     @FXML
     public void initialize(){
 

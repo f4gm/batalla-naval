@@ -1,4 +1,4 @@
-package com.example.batallanaval.service.navigation;
+package com.example.batallanaval.ui.navigation;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

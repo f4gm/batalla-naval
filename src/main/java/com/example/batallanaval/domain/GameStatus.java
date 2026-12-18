@@ -1,16 +1,16 @@
 package com.example.batallanaval.domain;
 
 /**
- * Estado general de la partida. Una partida terminada no vuelve a estar en curso.
+ * Overall match status. A finished match does not return to in-progress.
  */
 public enum GameStatus {
 
-    /** La partida sigue en curso. */
+    /** The match is still in progress. */
     IN_PROGRESS,
 
-    /** El jugador hundió toda la flota de la máquina. */
+    /** The player sank the entire machine fleet. */
     PLAYER_WON,
 
-    /** La máquina hundió toda la flota del jugador. */
+    /** The machine sank the entire player fleet. */
     MACHINE_WON
 }

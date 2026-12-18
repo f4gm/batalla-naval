@@ -1,5 +1,8 @@
 package com.example.batallanaval.ui.navigation;
 
+import com.example.batallanaval.controller.GameController;
+import com.example.batallanaval.controller.GameOverController;
+import com.example.batallanaval.domain.persistence.SavedGame;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -38,12 +41,56 @@ public class Navigator {
     }
 
     /**
+     * Displays the game scene configured for a new match with the given nickname.
+     *
+     * @param nickname player nickname
+     */
+    public void showGame(String nickname) {
+        Object controller = show("/com/example/batallanaval/view/Game.fxml");
+        if (controller instanceof GameController gameController) {
+            gameController.initNewGame(nickname);
+        }
+    }
+
+    /**
+     * Displays the game-over screen with an explicit win/loss result.
+     *
+     * @param playerWon      {@code true} if the player sank the entire enemy fleet
+     * @param nickname       player nickname
+     * @param sunkEnemyShips number of enemy ships sunk by the player
+     */
+    public void showGameOver(boolean playerWon, String nickname, int sunkEnemyShips) {
+        Object controller = show("/com/example/batallanaval/view/GameOver.fxml");
+        if (controller instanceof GameOverController gameOverController) {
+            gameOverController.setResult(playerWon, nickname, sunkEnemyShips);
+        } else if (controller instanceof SummaryAware summaryAware) {
+            String fallback = playerWon
+                    ? "¡Felicidades, " + nickname + "! Ganaste la partida."
+                    : "Derrota: " + nickname + ", perdiste la partida (" + sunkEnemyShips + "/10 barcos hundidos).";
+            summaryAware.setSummary(fallback);
+        }
+    }
+
+    /**
+     * Displays the game scene restoring a previously saved match.
+     *
+     * @param savedGame saved match state and player stats
+     */
+    public void showGame(SavedGame savedGame) {
+        Object controller = show("/com/example/batallanaval/view/Game.fxml");
+        if (controller instanceof GameController gameController) {
+            gameController.initResumedGame(savedGame);
+        }
+    }
+
+    /**
      * Displays the game-over screen with the message to show the player.
      *
      * @param message text shown on the game-over screen
      */
     public void showGameOver(String message) {
-        show("/com/example/batallanaval/view/GameOver.fxml");
+        Object controller = show("/com/example/batallanaval/view/GameOver.fxml");
+
     }
 
     /**
@@ -56,7 +103,6 @@ public class Navigator {
             );
 
             Parent root = loader.load();
-
             Object controller = loader.getController();
 
             if (controller instanceof Navigable navigable) {
@@ -101,9 +147,7 @@ public class Navigator {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(fxml)
             );
-
             Parent root = loader.load();
-
             Object controller = loader.getController();
 
             if (controller instanceof Navigable navigable) {
@@ -112,7 +156,6 @@ public class Navigator {
 
             stage.setScene(createScene(root));
             stage.show();
-
             return controller;
 
         } catch (Exception e) {

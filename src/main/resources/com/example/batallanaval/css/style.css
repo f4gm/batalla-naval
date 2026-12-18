@@ -3,42 +3,115 @@
  * Navigator attaches it to every Scene (see Navigator.show).
  * Only classes referenced by a view are kept here.
  */
-
+/* ================= BASE (COLOR Y TIPOGRAFÍA) ================= */
 .root {
-    -fx-font-family: "Segoe UI";
-    -fx-background-color: #f1f5f9;
+    -fx-background-color: #0f2438;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
 }
 
-/* ---------- Texts ---------- */
-
-.title {
-    -fx-font-size: 36px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #0f172a;
+.label {
+    -fx-text-fill: #edf4fa;
 }
-
-.subtitle {
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #162544;
-}
-
-/* ---------- Buttons ---------- */
 
 .button {
-    -fx-font-size: 16px;
-    -fx-padding: 6 18 6 18;
-    -fx-background-color: #3b82f6;
+    -fx-background-color: #1e88e5;
     -fx-text-fill: #ffffff;
-    -fx-background-radius: 6;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
     -fx-cursor: hand;
 }
 
 .button:hover {
-    -fx-background-color: #2563eb;
+    -fx-background-color: #2996f3;
+}
+
+.button:pressed {
+    -fx-background-color: #1565c0;
 }
 
 .button:disabled {
-    -fx-background-color: #94a3b8;
+    -fx-opacity: 0.45;
     -fx-cursor: default;
+}
+
+/* ================= WELCOME ================= */
+#welcomeText {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+}
+
+#buttonStart {
+    -fx-background-color: #1e88e5;
+    -fx-font-size: 15px;
+}
+
+#buttonRules {
+    -fx-background-color: #234766;
+    -fx-text-fill: #edf4fa;
+    -fx-font-size: 14px;
+}
+
+#buttonRules:hover {
+    -fx-background-color: #2e5b82;
+}
+
+/* ================= GAME ================= */
+#playerLabel {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+#statusLabel {
+    -fx-text-fill: #ffd54f;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+#sunkLabel {
+    -fx-text-fill: #90caf9;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+#fleetDockPane {
+    -fx-background-color: #0b1b2b;
+}
+
+#rotateButton,
+#peekEnemy {
+    -fx-background-color: #234766;
+    -fx-text-fill: #edf4fa;
+}
+
+#rotateButton:hover,
+#peekEnemy:hover {
+    -fx-background-color: #2e5b82;
+}
+
+#startGameButton {
+    -fx-background-color: #2e7d32;
+    -fx-text-fill: #ffffff;
+}
+
+#startGameButton:hover {
+    -fx-background-color: #388e3c;
+}
+
+/* Coordenadas A-J y 1-10 generadas por GameController */
+#playerBoard .label,
+#enemyBoard .label {
+    -fx-text-fill: #90caf9;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Títulos directos de cada tablero ("Tu territorio" / "Territorio Enemigo") */
+#playerBoard > .label,
+#enemyBoard > .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
 }
